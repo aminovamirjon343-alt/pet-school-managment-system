@@ -10,13 +10,14 @@ return new class extends Migration
     {
         Schema::create('teachers', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id');
-            $table->string('school_id');
+            $table->unsignedBigInteger('school_id');
             $table->string('first_name');
             $table->string('last_name');
-            $table->string('phone');
-            $table->string('experience');
+            $table->string('phone')->nullable();
+            $table->string('experience')->nullable();
             $table->timestamps();
+
+            $table->foreign('school_id')->references('id')->on('schools')->onDelete('cascade');
         });
     }
 

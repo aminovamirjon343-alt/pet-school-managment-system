@@ -11,6 +11,8 @@ class SchoolClass extends Model
         'name',
         'teacher_id',
         'year',
+        'create_at',
+        'update_at'
     ];
 
     public function school()

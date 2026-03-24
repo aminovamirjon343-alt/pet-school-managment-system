@@ -1,10 +1,20 @@
 <form action="{{ route('teachers.store') }}" method="post">
     @csrf
-    <label>User ID</label>
-    <input type="text" name="user_id"><br>
+    <label>User</label>
+    <select name="user_id" required>
+        <option value="">-- Выберите  --</option>
+        @foreach($users as $user)
+            <option value="{{ $user->id }}">{{ $user->name }}</option>
+        @endforeach
+    </select><br>
 
-    <label>School ID</label>
-    <input type="text" name="school_id"><br>
+    <label>Школа</label>
+    <select name="school_id" required>
+        <option value="">-- Выберите школу --</option>
+        @foreach($schools as $school)
+            <option value="{{ $school->id }}">{{ $school->name }}</option>
+        @endforeach
+    </select><br>
 
     <label>First Name</label>
     <input type="text" name="first_name"><br>

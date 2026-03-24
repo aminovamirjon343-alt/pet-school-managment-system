@@ -2,11 +2,21 @@
     @csrf
     @method('PUT')
 
-    <label>User ID</label>
-    <input type="text" name="user_id" value="{{ $teacher->user_id }}"><br>
+    <label>User</label>
+    <select name="user_id" required>
+        <option value="">-- Выберите  --</option>
+        @foreach($users as $user)
+            <option value="{{ $user->id }}">{{ $user->name }}</option>
+        @endforeach
+    </select><br>
 
-    <label>School ID</label>
-    <input type="text" name="school_id" value="{{ $teacher->school_id }}"><br>
+    <label>Школа</label>
+    <select name="school_id" required>
+        <option value="">-- Выберите школу --</option>
+        @foreach($schools as $school)
+            <option value="{{ $school->id }}">{{ $school->name }}</option>
+        @endforeach
+    </select><br>
 
     <label>First Name</label>
     <input type="text" name="first_name" value="{{ $teacher->first_name }}"><br>

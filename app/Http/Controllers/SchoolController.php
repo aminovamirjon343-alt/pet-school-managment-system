@@ -46,19 +46,16 @@ class SchoolController extends Controller
         return redirect()->route('schools.index');
     }
 
-    // просмотр одной записи
     public function show(School $school)
     {
         return view('school.show', compact('school'));
     }
 
-    // форма редактирования
     public function edit(School $school)
     {
         return view('school.edit', compact('school'));
     }
 
-    // обновление
     public function update(Request $request, School $school)
     {
         $request->validate([
@@ -82,7 +79,6 @@ class SchoolController extends Controller
         return redirect()->route('schools.index');
     }
 
-    // удаление
     public function destroy(School $school)
     {
         $school->delete();

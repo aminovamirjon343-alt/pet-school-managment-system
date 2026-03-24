@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\School;
 use App\Models\Teacher;
 use App\Models\Subject;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class TeacherController extends Controller
@@ -19,7 +21,9 @@ class TeacherController extends Controller
     public function create()
     {
         $subjects = Subject::all();
-        return view('teacher.create', compact('subjects'));
+        $users = User::all();
+        $schools = School::all();
+        return view('teacher.create', compact('subjects','users','schools'));
     }
 
 
@@ -41,12 +45,17 @@ class TeacherController extends Controller
 
         return redirect()->route('teachers.index');
     }
-
+      public function show(Teacher $teacher)
+      {
+          return view('teacher.show', compact('teacher'));
+      }
 
     public function edit(Teacher $teacher)
     {
         $subjects = Subject::all();
-        return view('teacher.edit', compact('teacher', 'subjects'));
+        $users = User::all();
+        $schools = School::all();
+        return view('teacher.edit', compact('teacher', 'subjects','users','schools'));
     }
 
 

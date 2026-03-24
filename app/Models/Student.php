@@ -18,7 +18,9 @@ class Student extends Model
         'birth_date',
         'gender',
         'address',
-        'phone'
+        'phone',
+        'create_at',
+        'update_at'
     ];
 
 

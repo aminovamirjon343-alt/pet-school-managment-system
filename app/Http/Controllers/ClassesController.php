@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Classes;
+use App\Models\School;
+use App\Models\Teacher;
 use Illuminate\Http\Request;
 
 class ClassesController extends Controller
@@ -17,20 +19,28 @@ class ClassesController extends Controller
     // Форма создания нового класса
     public function create()
     {
-        return view('classes.create');
+        // Получаем все школы и учителей
+        $schools = School::all();
+        $teachers = Teacher::all();
+
+        return view('classes.create', compact('schools', 'teachers'));
     }
 
     // Сохранение нового класса
     public function store(Request $request)
     {
         $request->validate([
-            'school_id' => 'required',
-            'name' => 'required',
-            'teacher_id' => 'required',
-            'year' => 'required',
+            'school_id' => 'required|integer|exists:schools,id',
+            'name' => 'required|string|max:255',
+            'teacher_id' => 'required|integer|exists:teachers,id',
+            'year' => 'required|string|max:10',
         ]);
 
-        Classes::create($request->only(['school_id','name','teacher_id','year']));
+        $data = $request->only(['school_id','name','teacher_id','year']);
+        $data['school_id'] = (int)$data['school_id'];
+        $data['teacher_id'] = (int)$data['teacher_id'];
+
+        Classes::create($data);
 
         return redirect()->route('classes.index');
     }
@@ -44,25 +54,30 @@ class ClassesController extends Controller
     // Форма редактирования класса
     public function edit(Classes $class)
     {
-        return view('classes.edit', compact('class'));
+        $schools = School::all();
+        $teachers = Teacher::all();
+        return view('classes.edit', compact('class', 'schools', 'teachers'));
     }
 
     // Обновление класса
     public function update(Request $request, Classes $class)
     {
         $request->validate([
-            'school_id' => 'required',
-            'name' => 'required',
-            'teacher_id' => 'required',
-            'year' => 'required',
+            'school_id' => 'required|integer|exists:schools,id',
+            'name' => 'required|string|max:255',
+            'teacher_id' => 'required|integer|exists:teachers,id',
+            'year' => 'required|string|max:10',
         ]);
 
-        $class->update($request->only(['school_id','name','teacher_id','year']));
+        $data = $request->only(['school_id','name','teacher_id','year']);
+        $data['school_id'] = (int)$data['school_id'];
+        $data['teacher_id'] = (int)$data['teacher_id'];
+
+        $class->update($data);
 
         return redirect()->route('classes.index');
     }
 
-    // Удаление класса
     public function destroy(Classes $class)
     {
         $class->delete();

@@ -33,7 +33,11 @@ class SubjectController extends Controller
         return redirect()->route('subjects.index')->with('success', 'Предмет успешно добавлен!');
     }
 
-    // Форма редактирования
+    public function show(Subject $subject)
+    {
+        return view('subject.show', compact('subject'));
+    }
+
     public function edit(Subject $subject)
     {
         return view('subject.edit', compact('subject'));
@@ -52,7 +56,6 @@ class SubjectController extends Controller
         return redirect()->route('subjects.index')->with('success', 'Предмет успешно обновлён!');
     }
 
-    // Удаление предмета
     public function destroy(Subject $subject)
     {
         $subject->delete();

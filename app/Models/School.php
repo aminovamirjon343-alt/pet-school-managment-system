@@ -15,6 +15,8 @@ class School extends Model
         'address',
         'director_name',
         'phone',
+        'create_at',
+        'update_at'
     ];
     public function students()
     {

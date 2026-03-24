@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Classes;
 use App\Models\Student;
 use App\Models\School;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -18,7 +20,9 @@ class StudentController extends Controller
     public function create()
     {
         $schools = School::all();
-        return view('student.create', compact('schools'));
+        $classes = Classes::all();
+        $users = User::all();
+        return view('student.create', compact('schools','classes','users'));
     }
 
     public function store(Request $request)
@@ -54,7 +58,8 @@ class StudentController extends Controller
     public function edit(Student $student)
     {
         $schools = School::all();
-        return view('student.edit', compact('student', 'schools'));
+        $classes = Classes::all();
+        return view('student.edit', compact('student', 'schools', 'classes'));
     }
 
 

@@ -11,6 +11,8 @@
         <th>Phone</th>
         <th>Experience</th>
         <th>Actions</th>
+        <th>Time</th>
+        <th>Обнавлён</th>
     </tr>
 
     @foreach($teachers as $teacher)
@@ -25,13 +27,16 @@
             <td>{{ $teacher->experience }}</td>
             <td>
                 <a href="{{ route('teachers.edit', $teacher) }}">Edit</a>
-
+                <a href="{{route('teachers.show' ,$teacher)}}">Показать</a>
                 <form action="{{ route('teachers.destroy', $teacher) }}" method="POST" style="display:inline">
                     @csrf
                     @method('DELETE')
                     <button type="submit">Delete</button>
                 </form>
+
             </td>
+            <td>{{ $teacher->created_at ? $teacher->created_at->format('d.m.Y H:i') : '' }}</td>
+            <td>{{ $teacher->updated_at ? $teacher->updated_at->format('d.m.Y H:i') : '' }}</td>
         </tr>
     @endforeach
 </table>

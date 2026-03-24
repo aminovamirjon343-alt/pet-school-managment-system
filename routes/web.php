@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClassesController;
+use App\Http\Controllers\LessonController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SchoolController;
 use App\Http\Controllers\StudentController;
@@ -28,5 +29,5 @@ Route::resource('teachers', TeacherController::class);
 Route::resource('students', StudentController::class);
 Route::resource('subjects', SubjectController::class);
 Route::resource('classes',ClassesController::class);
-
+Route::resource('lessons' , LessonController::class);
 require __DIR__.'/auth.php';

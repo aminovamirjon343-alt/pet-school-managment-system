@@ -14,6 +14,8 @@ class Teacher extends Model
         'subject',
         'phone',
         'experience',
+        'create_at',
+        'update_at'
     ];
     public function subjects()
     {

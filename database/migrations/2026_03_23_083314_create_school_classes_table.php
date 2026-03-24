@@ -8,18 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('school_classes', function (Blueprint $table) {
+        Schema::create('classes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('school_id');
             $table->string('name');
             $table->unsignedBigInteger('teacher_id');
             $table->string('year');
             $table->timestamps();
+
+
+            $table->foreign('school_id')->references('id')->on('schools')->onDelete('cascade');
+            $table->foreign('teacher_id')->references('id')->on('teachers')->onDelete('cascade');
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('school_classes');
+        Schema::dropIfExists('classes');
     }
 };

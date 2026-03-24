@@ -3,7 +3,12 @@
     @method('PUT')
 
     <label>User ID</label>
-    <input type="text" name="user_id" value="{{ $student->user_id }}" required><br>
+    <select name="user_id" required>
+        <option value="">User</option>
+        @foreach($users as $user)
+            <option value="{{ $user->id }}">{{$user->name }}</option>
+        @endforeach
+    </select><br>
 
     <label>Школа</label>
     <select name="school_id" required>
@@ -15,7 +20,12 @@
     </select><br>
 
     <label>Class ID</label>
-    <input type="text" name="class_id" value="{{ $student->class_id }}" required><br>
+    <select name="class_id" required>
+        <option value="">Class</option>
+        @foreach($classes as $class)
+            <option value="{{ $class->id }}">{{ $class->name }}</option>
+        @endforeach
+    </select><br>
 
     <label>First Name</label>
     <input type="text" name="first_name" value="{{ $student->first_name }}" required><br>

@@ -13,6 +13,8 @@
         <th>address</th>
         <th>phone</th>
         <th>Действия</th>
+        <th>Time</th>
+        <th>Обновлён</th>
     </tr>
     @foreach($students as $student)
         <tr>
@@ -28,12 +30,15 @@
             <td>{{$student->phone}}</td>
             <td>
                 <a href="{{route('students.edit',$student)}}">Редактировать</a>
+                <a href="{{route('students.show',$student)}}">Показать</a>
                 <form action="{{route('students.destroy',$student)}}"   method="POST">
                     @csrf
                     @method('delete')
                     <button type="submit">Удалить</button>
                 </form>
             </td>
+            <td>{{ $student->created_at ? $student->created_at->format('d.m.Y H:i') : '' }}</td>
+            <td>{{ $student->updated_at ? $student->updated_at->format('d.m.Y H:i') : '' }}</td>
         </tr>
     @endforeach
 </table>

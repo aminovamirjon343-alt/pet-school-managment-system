@@ -1,9 +1,11 @@
-<form action="{{route('subjects.update',$subject->id)}}" method="post">
-@csrf
-@method('PUT')
-    <label>Name</label>
-    <input type="text" name="name"><br>
-    <label>description</label>
-    <input type="text" name="description"><br>
-    <button type="submit">Save</button>
+<form action="{{ route('subjects.update', $subject->id) }}" method="POST">
+    @csrf
+    @method('PUT')
+    <label> Name</label>
+    <input type="text" name="name" value="{{ $subject->first_name }}" required><br>
+
+    <label>Описания</label>
+    <input type="text" name="description" value="{{ $student->description }}" required><br>
+
+    <button type="submit">Update</button>
 </form>
