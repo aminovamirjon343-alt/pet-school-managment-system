@@ -7,20 +7,17 @@ use Illuminate\Http\Request;
 
 class SubjectController extends Controller
 {
-    // Список всех предметов
     public function index()
     {
         $subjects = Subject::all();
         return view('subject.index', compact('subjects'));
     }
 
-    // Форма добавления нового предмета
     public function create()
     {
         return view('subject.create');
     }
 
-    // Сохранение нового предмета
     public function store(Request $request)
     {
         $request->validate([
@@ -43,7 +40,6 @@ class SubjectController extends Controller
         return view('subject.edit', compact('subject'));
     }
 
-    // Обновление предмета
     public function update(Request $request, Subject $subject)
     {
         $request->validate([

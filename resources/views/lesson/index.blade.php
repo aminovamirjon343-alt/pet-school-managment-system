@@ -12,11 +12,11 @@
         <th> time</th>
         <th>Обновлён</th>
     </tr>
-    @foreach($lessons as $lesson)
+    @foreach($lessons as $index => $lesson)
         <tr>
-            <td>{{$lesson->id}}</td>
-            <td>{{$lesson->subject_id}}</td>
-            <td>{{$lesson->teacher_id}}</td>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ optional($lesson->subject)->name ?? '-' }}</td>
+            <td>{{ $lesson->teacher->full_name ?? '-' }}</td>
             <td>{{$lesson->day_of_week}}</td>
             <td>{{$lesson->start_time}}</td>
             <td>{{$lesson->end_time}}</td>

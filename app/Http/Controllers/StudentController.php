@@ -59,7 +59,8 @@ class StudentController extends Controller
     {
         $schools = School::all();
         $classes = Classes::all();
-        return view('student.edit', compact('student', 'schools', 'classes'));
+        $users = User::all();
+        return view('student.edit', compact('student', 'schools', 'classes','users'));
     }
 
 

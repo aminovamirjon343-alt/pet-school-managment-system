@@ -32,7 +32,7 @@
             @foreach($teachers as $teacher)
                 <option value="{{ $teacher->id }}"
                     {{ $lesson->teacher_id == $teacher->id ? 'selected' : '' }}>
-                    {{ $teacher->name }}
+                    {{ $teacher->first_name . ' ' . $teacher->last_name }}
                 </option>
             @endforeach
         </select><br>

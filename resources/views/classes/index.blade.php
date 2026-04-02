@@ -11,12 +11,14 @@
         <th>create_at</th>
         <th>update_at</th>
     </tr>
-    @foreach($classes as $class)
+    @foreach($classes as $index => $class)
         <tr>
-            <td>{{ $class->id }}</td>
-            <td>{{ $class->school_id }}</td>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ $class->school->name ?? '-' }}</td>
             <td>{{ $class->name }}</td>
-            <td>{{ $class->teacher_id }}</td>
+            <td>
+                {{ $class->teacher ? $class->teacher->first_name . ' ' . $class->teacher->last_name : '-' }}
+            </td>
             <td>{{ $class->year }}</td>
             <td>
 

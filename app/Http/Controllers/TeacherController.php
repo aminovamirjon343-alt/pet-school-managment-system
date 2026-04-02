@@ -21,16 +21,16 @@ class TeacherController extends Controller
     public function create()
     {
         $subjects = Subject::all();
-        $users = User::all();
+//        $users = User::all();
         $schools = School::all();
-        return view('teacher.create', compact('subjects','users','schools'));
+        return view('teacher.create', compact('subjects','schools'));
     }
 
 
     public function store(Request $request)
     {
         $request->validate([
-            'user_id' => 'required|string',
+//            'user_id' => 'required|string',
             'school_id' => 'required|string',
             'first_name' => 'required|string',
             'last_name' => 'required|string',
@@ -40,7 +40,7 @@ class TeacherController extends Controller
         ]);
 
         Teacher::create($request->only([
-            'user_id', 'school_id', 'first_name', 'last_name', 'subject_id', 'phone', 'experience'
+            'school_id', 'first_name', 'last_name', 'subject_id', 'phone', 'experience'
         ]));
 
         return redirect()->route('teachers.index');
@@ -53,16 +53,16 @@ class TeacherController extends Controller
     public function edit(Teacher $teacher)
     {
         $subjects = Subject::all();
-        $users = User::all();
+//        $users = User::all();
         $schools = School::all();
-        return view('teacher.edit', compact('teacher', 'subjects','users','schools'));
+        return view('teacher.edit', compact('teacher', 'subjects','schools'));
     }
 
 
     public function update(Request $request, Teacher $teacher)
     {
         $request->validate([
-            'user_id' => 'required|string',
+//            'user_id' => 'required|string',
             'school_id' => 'required|string',
             'first_name' => 'required|string',
             'last_name' => 'required|string',
@@ -72,7 +72,7 @@ class TeacherController extends Controller
         ]);
 
         $teacher->update($request->only([
-            'user_id', 'school_id', 'first_name', 'last_name', 'subject_id', 'phone', 'experience'
+            'school_id', 'first_name', 'last_name', 'subject_id', 'phone', 'experience'
         ]));
 
         return redirect()->route('teachers.index');
@@ -83,4 +83,5 @@ class TeacherController extends Controller
         $teacher->delete();
         return redirect()->route('teachers.index');
     }
+
 }

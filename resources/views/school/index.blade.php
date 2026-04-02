@@ -14,9 +14,9 @@
         <th>Обновлён</th>
     </tr>
 
-    @foreach($schools as $school)
+    @foreach($schools as $index =>$school)
         <tr>
-            <td>{{$school->id}}</td>
+            <td>{{$index + 1}}</td>
             <td>{{ $school->name }}</td>
             <td>{{ $school->region }}</td>
             <td>{{ $school->city }}</td>

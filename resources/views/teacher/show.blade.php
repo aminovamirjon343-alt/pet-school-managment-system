@@ -5,10 +5,10 @@
         <th>ID</th>
         <td>{{$teacher->id}}</td>
     </tr>
-    <tr>
-        <th>Last_Name</th>
-        <td>{{$teacher->user_id}}</td>
-    </tr>
+{{--    <tr>--}}
+{{--        <th>Last_Name</th>--}}
+{{--        <td>{{$teacher->user_id}}</td>--}}
+{{--    </tr>--}}
     <tr>
         <th>First_name</th>
         <td>{{$teacher->first_name}}</td>

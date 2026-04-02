@@ -5,7 +5,7 @@
     <input type="text" name="name" value="{{ $subject->first_name }}" required><br>
 
     <label>Описания</label>
-    <input type="text" name="description" value="{{ $student->description }}" required><br>
+    <input type="text" name="description" value="{{ $subject->description }}" required><br>
 
     <button type="submit">Update</button>
 </form>

@@ -3,7 +3,7 @@
 <table border="1">
     <tr>
         <th>ID</th>
-        <th>User ID</th>
+{{--        <th>User ID</th>--}}
         <th>School ID</th>
         <th>First Name</th>
         <th>Last Name</th>
@@ -11,15 +11,15 @@
         <th>Phone</th>
         <th>Experience</th>
         <th>Actions</th>
-        <th>Time</th>
-        <th>Обнавлён</th>
+{{--        <th>Time</th>--}}
+{{--        <th>Обнавлён</th>--}}
     </tr>
 
-    @foreach($teachers as $teacher)
+    @foreach($teachers as $index => $teacher)
         <tr>
-            <td>{{$teacher->id}}</td>
-            <td>{{ $teacher->user_id }}</td>
-            <td>{{ $teacher->school_id }}</td>
+            <td>{{$index + 1}}</td>
+{{--            <td>{{ $teacher->user_id }}</td>--}}
+            <td>{{ $teacher->school ? $teacher->school->name : '-' }}</td>
             <td>{{ $teacher->first_name }}</td>
             <td>{{ $teacher->last_name }}</td>
             <td>{{ $teacher->subject }}</td>
@@ -35,8 +35,8 @@
                 </form>
 
             </td>
-            <td>{{ $teacher->created_at ? $teacher->created_at->format('d.m.Y H:i') : '' }}</td>
-            <td>{{ $teacher->updated_at ? $teacher->updated_at->format('d.m.Y H:i') : '' }}</td>
+{{--            <td>{{ $teacher->created_at ? $teacher->created_at->format('d.m.Y H:i') : '' }}</td>--}}
+{{--            <td>{{ $teacher->updated_at ? $teacher->updated_at->format('d.m.Y H:i') : '' }}</td>--}}
         </tr>
     @endforeach
 </table>

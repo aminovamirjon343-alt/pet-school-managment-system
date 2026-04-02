@@ -11,12 +11,17 @@ class Classes extends Model
         'name',
         'teacher_id',
         'year',
-        'create_at',
-        'update_at'
     ];
+
 
     public function school()
     {
         return $this->belongsTo(School::class);
+    }
+
+
+    public function teacher()
+    {
+        return $this->belongsTo(Teacher::class);
     }
 }

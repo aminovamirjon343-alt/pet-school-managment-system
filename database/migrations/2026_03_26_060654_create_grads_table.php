@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('grads', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('student_id');
+            $table->unsignedBigInteger('subject_id');
+            $table->unsignedBigInteger('teacher_id');
+            $table->string('grade');
+            $table->string('date');
+            $table->string('comment');
             $table->timestamps();
         });
     }

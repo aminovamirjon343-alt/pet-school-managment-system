@@ -1,4 +1,4 @@
-<form action="{{route('users.update',$users->id)}}" method="post">
+<form action="{{route('users.update',$user->id)}}" method="post">
     @csrf
     @method('PUT')
     <label>Названия</label>
@@ -14,7 +14,6 @@
         <option value="student">Student</option>
         <option value="parent">Parent</option>
     </select><br>
-    <input type="text" name="Role"><br>
     <label>Phone</label>
     <input type="number" name="phone"><br>
     <button type="submit">Save</button>

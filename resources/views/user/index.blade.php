@@ -2,6 +2,7 @@
 
 <table border="1">
     <tr>
+        <th>ID</th>
         <th>Name</th>
         <th>Email</th>
         <th>Role</th>
@@ -11,8 +12,9 @@
         <th>Обнавить</th>
     </tr>
 
-    @foreach($users as $user)
+    @foreach($users as $index => $user)
         <tr>
+            <td>{{$index + 1}}</td>
             <td>{{ $user->name }}</td>
             <td>{{ $user->email }}</td>
             <td>{{ $user->role }}</td>

@@ -6,5 +6,28 @@ use Illuminate\Database\Eloquent\Model;
 
 class Grad extends Model
 {
-    //
+    protected $fillable=[
+        'student_id',
+        'subject_id',
+        'teacher_id',
+        'grade',
+        'date',
+        'comment',
+         'created_at',
+         'updated_at',
+    ];
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function teacher()
+    {
+        return $this->belongsTo(Teacher::class);
+    }
+
+    public function subject()
+    {
+        return $this->belongsTo(Subject::class);
+    }
 }

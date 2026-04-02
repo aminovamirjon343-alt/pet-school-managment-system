@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('class_id');
             $table->string('subject_id');
-            $table->string('teacher_id');
+            $table->unsignedBigInteger('teacher_id');
             $table->string('day_of_week');
             $table->string('start_time');
             $table->string('end_time');

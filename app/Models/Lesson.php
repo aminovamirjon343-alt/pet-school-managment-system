@@ -14,4 +14,16 @@ class Lesson extends Model
         'start_time',
         'end_time',
     ];
+    public function class()
+    {
+        return $this->belongsTo(Classes::class);
+    }
+    public function subject()
+    {
+        return $this->belongsTo(Subject::class);
+    }
+    public function teacher()
+    {
+        return $this->belongsTo(Teacher::class);
+    }
 }

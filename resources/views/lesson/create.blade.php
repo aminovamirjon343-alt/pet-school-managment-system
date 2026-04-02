@@ -15,14 +15,15 @@
             <option value="{{ $subject->id }}">{{ $subject->name }}</option>
         @endforeach
     </select><br>
-    <label>Teacher_id</label>
+    <label>Teacher</label>
     <select name="teacher_id" required>
-        <option value="">-- Выберите  --</option>
+        <option value="">-- Выберите --</option>
         @foreach($teachers as $teacher)
-            <option value="{{ $teacher->id }}">{{ $teacher->name }}</option>
+            <option value="{{ $teacher->id }}">
+                {{ $teacher->first_name . ' ' . $teacher->last_name }}
+            </option>
         @endforeach
     </select><br>
-    <label>день_недели</label>
     <input type="text" name="day_of_week"><br>
     <label>Начало Урок</label>
     <input type="time" name="start_time"><br>

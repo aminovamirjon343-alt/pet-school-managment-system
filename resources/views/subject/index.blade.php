@@ -9,9 +9,9 @@
         <th>Time</th>
         <th>Обновлён</th>
     </tr>
-    @foreach($subjects as $subject)
+    @foreach($subjects as $index=>$subject)
         <tr>
-            <td>{{$subject->id}}</td>
+            <td>{{$index + 1}}</td>
             <td>{{$subject->name}}</td>
             <td>{{$subject->description}}</td>
             <td>
