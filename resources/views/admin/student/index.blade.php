@@ -1,3 +1,8 @@
+@extends('layouts.admin')
+
+@section('content')
+    <h2 style="color:white;">INDEX WORKS</h2>
+@endsection
 <a href="{{ route('students.create') }}">+ Добавить</a>
 
 <table border="1">
