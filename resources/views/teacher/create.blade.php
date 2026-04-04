@@ -1,41 +1,97 @@
-<form action="{{ route('teachers.store') }}" method="post">
-    @csrf
-{{--    <label>User</label>--}}
-{{--    <select name="user_id" required>--}}
-{{--        <option value="">-- Выберите  --</option>--}}
-{{--        @foreach($users as $user)--}}
-{{--            <option value="{{ $user->id }}">{{$user->name}}</option>--}}
-{{--        @endforeach--}}
-{{--    </select><br>--}}
+@extends('admin.layouts.app')
 
-    <label>Школа</label>
-    <select name="school_id" required>
-        <option value="">-- Выберите школу --</option>
-        @foreach($schools as $school)
-            <option value="{{ $school->id }}">{{ $school->name }}</option>
-        @endforeach
-    </select><br>
+@section('title', 'Добавить учителя')
 
-    <label>First Name</label>
-    <input type="text" name="first_name"><br>
+@section('content')
 
-    <label>Last Name</label>
-    <input type="text" name="last_name"><br>
+    <div class="card-box fade-up">
 
-    <label>Subject</label>
-    <label>Уроки</label>
-    <select name="subject_id" required>
-        <option value="">Выберите учобу</option>
-        @foreach($subjects as $subject)
-            <option value="{{ $subject->id }}">{{ $subject->name }}</option>
-        @endforeach
-    </select><br>
+        <div class="card-box-header">
+            <h6>
+                <i class="bi bi-plus-circle me-2" style="color:var(--brown)"></i>
+                Добавить учителя
+            </h6>
+        </div>
 
-    <label>Phone</label>
-    <input type="text" name="phone"><br>
+        <form action="{{ route('teachers.store') }}" method="POST" class="p-3">
+            @csrf
 
-    <label>Experience</label>
-    <input type="text" name="experience"><br>
+            <div class="row g-3">
 
-    <button type="submit">Save</button>
-</form>
+                <div class="col-md-6">
+                    <label class="form-label">Школа</label>
+                    <select name="school_id" class="form-control" required>
+                        <option value="">Выберите школу</option>
+                        @foreach($schools as $school)
+                            <option value="{{ $school->id }}">{{ $school->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Предмет</label>
+                    <select name="subject_id" class="form-control" required>
+                        <option value="">Выберите предмет</option>
+                        @foreach($subjects as $subject)
+                            <option value="{{ $subject->id }}">{{ $subject->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Имя</label>
+                    <input type="text" name="first_name" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Фамилия</label>
+                    <input type="text" name="last_name" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Телефон</label>
+
+                    <div class="input-group">
+                        <span class="input-group-text">+992</span>
+                        <input
+                            type="text"
+                            name="phone"
+                            class="form-control"
+                            placeholder="92 000 00 00"
+                            id="phone"
+                        >
+                    </div>
+                </div>
+
+                <script>
+                    document.getElementById('phone').addEventListener('input', function (e) {
+                        let x = e.target.value.replace(/\D/g, '').substring(0,9);
+
+                        let formatted = '';
+
+                        if (x.length > 0) formatted += x.substring(0,2);
+                        if (x.length >= 3) formatted += ' ' + x.substring(2,5);
+                        if (x.length >= 6) formatted += ' ' + x.substring(5,7);
+                        if (x.length >= 8) formatted += ' ' + x.substring(7,9);
+
+                        e.target.value = formatted;
+                    });
+                </script>
+                <div class="col-md-6">
+                    <label class="form-label">Опыт</label>
+                    <input type="text" name="experience" class="form-control" placeholder="Например: 5 лет" required>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end">
+                <button type="submit" class="btn-brown">
+                    <i class="bi bi-check-lg"></i> Сохранить
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+@endsection

@@ -1,42 +1,90 @@
-<a href="{{ route('teachers.create') }}">+ Add Teacher</a>
+@extends('admin.layouts.app')
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-{{--        <th>User ID</th>--}}
-        <th>School ID</th>
-        <th>First Name</th>
-        <th>Last Name</th>
-        <th>Subject</th>
-        <th>Phone</th>
-        <th>Experience</th>
-        <th>Actions</th>
-{{--        <th>Time</th>--}}
-{{--        <th>Обнавлён</th>--}}
-    </tr>
+@section('title', 'Список учителей')
 
-    @foreach($teachers as $index => $teacher)
-        <tr>
-            <td>{{$index + 1}}</td>
-{{--            <td>{{ $teacher->user_id }}</td>--}}
-            <td>{{ $teacher->school ? $teacher->school->name : '-' }}</td>
-            <td>{{ $teacher->first_name }}</td>
-            <td>{{ $teacher->last_name }}</td>
-            <td>{{ $teacher->subject }}</td>
-            <td>{{ $teacher->phone }}</td>
-            <td>{{ $teacher->experience }}</td>
-            <td>
-                <a href="{{ route('teachers.edit', $teacher) }}">Edit</a>
-                <a href="{{route('teachers.show' ,$teacher)}}">Показать</a>
-                <form action="{{ route('teachers.destroy', $teacher) }}" method="POST" style="display:inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Delete</button>
-                </form>
+@section('content')
 
-            </td>
-{{--            <td>{{ $teacher->created_at ? $teacher->created_at->format('d.m.Y H:i') : '' }}</td>--}}
-{{--            <td>{{ $teacher->updated_at ? $teacher->updated_at->format('d.m.Y H:i') : '' }}</td>--}}
-        </tr>
-    @endforeach
-</table>
+    <div class="card-box fade-up">
+
+        <div class="card-box-header">
+            <h6>
+                <i class="bi bi-person-workspace me-2" style="color:var(--brown)"></i>
+                Учителя
+            </h6>
+
+            <a href="{{ route('teachers.create') }}" class="btn-brown">
+                <i class="bi bi-plus-lg"></i> Добавить учителя
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="custom-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Школа</th>
+                    <th>Имя</th>
+                    <th>Фамилия</th>
+                    <th>Предмет</th>
+                    <th>Телефон</th>
+                    <th>Опыт</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                @foreach($teachers as $index => $teacher)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+
+                        <td>{{ $teacher->school->name ?? '-' }}</td>
+
+                        <td>
+                            <div class="user-cell">
+                                <div class="av" style="background:linear-gradient(135deg,var(--brown),var(--brown-light))">
+                                    {{ strtoupper(substr($teacher->first_name, 0, 1)) }}
+                                </div>
+                                <div>
+                                    <div style="font-weight:600">{{ $teacher->first_name }}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>{{ $teacher->last_name }}</td>
+                        <td>{{ $teacher->subject->name ?? '-' }}</td>
+                        <td>{{ $teacher->phone }}</td>
+                        <td>{{ $teacher->experience }}</td>
+
+                        <td>
+                            <a href="{{ route('teachers.edit', $teacher) }}" class="action-btn edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <a href="{{ route('teachers.show', $teacher) }}" class="action-btn">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <form action="{{ route('teachers.destroy', $teacher) }}" method="POST" style="display:inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="action-btn delete">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+
+                @if($teachers->isEmpty())
+                    <tr>
+                        <td colspan="8" class="text-center">Нет данных</td>
+                    </tr>
+                @endif
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+@endsection

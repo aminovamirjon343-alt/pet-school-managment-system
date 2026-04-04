@@ -11,13 +11,13 @@ class Teacher extends Model
         'school_id',
         'first_name',
         'last_name',
-        'subject',
+        'subject_id',
         'phone',
         'experience',
         'create_at',
         'update_at'
     ];
-    public function subjects()
+    public function subject()
     {
         return $this->belongsTo(Subject::class);
     }

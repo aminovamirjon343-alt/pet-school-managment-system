@@ -13,7 +13,7 @@ class StudentController extends Controller
 
     public function index()
     {
-        $students = Student::with('school')->get();
+        $students = \App\Models\Student::all();
         return view('student.index', compact('students'));
     }
 

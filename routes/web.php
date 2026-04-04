@@ -16,6 +16,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('admin.layouts.app');
 });
+//Route::prefix('admin')->group(function () {
+//    Route::resource('students', StudentController::class);
+//});
+//Route::get('/students', function () {
+//    return view('admin.student.index', [
+//        'students' => \App\Models\Student::all()
+//    ]);
+//});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

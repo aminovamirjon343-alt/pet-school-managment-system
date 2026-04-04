@@ -14,11 +14,13 @@ return new class extends Migration
             $table->unsignedBigInteger('school_id');
             $table->string('first_name');
             $table->string('last_name');
+            $table->unsignedBigInteger('subject_id');
             $table->string('phone')->nullable();
             $table->string('experience')->nullable();
             $table->timestamps();
 
-            $table->foreign('school_id')->references('id')->on('schools')->onDelete('cascade');
+
+           $table->foreign('school_id')->references('id')->on('schools')->onDelete('cascade');
         });
     }
 

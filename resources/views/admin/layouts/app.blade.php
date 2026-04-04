@@ -232,9 +232,141 @@
         .fade-up:nth-child(3) { animation-delay: .15s; }
         .fade-up:nth-child(4) { animation-delay: .2s; }
     </style>
+    <style>.info-box {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 12px 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-box span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .info-box strong {
+            font-size: 15px;
+            margin-top: 3px;
+        }</style>
+    <style><style>
+            /* Основной цвет */
+        :root {
+            --main-brown: #8B5E3C;
+            --light-brown: #f5eee8;
+        }
+
+        /* Карточка */
+        .card {
+            border-radius: 16px;
+        }
+
+        /* Таблица */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Заголовок таблицы */
+        .table-dark {
+            background-color: var(--main-brown) !important;
+            color: #fff;
+        }
+
+        /* Кнопки */
+        .btn-primary {
+            background-color: var(--main-brown);
+            border: none;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #6f472d;
+        }
+
+        /* Кнопки действий */
+        .btn-warning {
+            border-radius: 8px;
+        }
+
+        .btn-danger {
+            border-radius: 8px;
+        }
+
+        .btn-info {
+            border-radius: 8px;
+        }
+
+        /* Hover строк */
+        .table-hover tbody tr:hover {
+            background-color: var(--light-brown);
+        }
+
+        /* Заголовок */
+        h3 {
+            font-weight: 600;
+        }
+    </style><style>
+        /* Основной цвет */
+        :root {
+            --main-brown: #8B5E3C;
+            --light-brown: #f5eee8;
+        }
+
+        /* Карточка */
+        .card {
+            border-radius: 16px;
+        }
+
+        /* Таблица */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Заголовок таблицы */
+        .table-dark {
+            background-color: var(--main-brown) !important;
+            color: #fff;
+        }
+
+        /* Кнопки */
+        .btn-primary {
+            background-color: var(--main-brown);
+            border: none;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #6f472d;
+        }
+
+        /* Кнопки действий */
+        .btn-warning {
+            border-radius: 8px;
+        }
+
+        .btn-danger {
+            border-radius: 8px;
+        }
+
+        .btn-info {
+            border-radius: 8px;
+        }
+
+        /* Hover строк */
+        .table-hover tbody tr:hover {
+            background-color: var(--light-brown);
+        }
+
+        /* Заголовок */
+        h3 {
+            font-weight: 600;
+        }
+    </style></style>
 </head>
 <body>
-@yield('content')
+
 <!-- Overlay mobile -->
 <div class="overlay" id="overlay"></div>
 
@@ -246,9 +378,9 @@
     </div>
     <nav class="sidebar-nav">
         <div class="nav-label">Меню</div>
-        <a href="#" class="nav-link active"><i class="bi bi-grid-1x2-fill"></i><span>Дашборд</span></a>
-        <a href="#" class="nav-link"><i class="bi bi-people-fill"></i><span>Ученики</span></a>
-        <a href="#" class="nav-link"><i class="bi bi-person-workspace"></i><span>Учителя</span></a>
+        <a href="#" class="nav-link active"><i   class="bi bi-grid-1x2-fill"></i><span>Дашборд</span></a>
+        <a href="/students" class="nav-link"><i class="bi bi-people-fill"></i><span>Ученики</span></a>
+       <a href="/teachers" class="nav-link"><i class="bi bi-person-workspace"></i><span>Учителя</span></a>
         <a href="#" class="nav-link"><i class="bi bi-book-fill"></i><span>Предметы</span></a>
         <a href="#" class="nav-link"><i class="bi bi-calendar-event-fill"></i><span>Расписание</span></a>
         <div class="nav-label">Система</div>
@@ -289,43 +421,63 @@
 
         <!-- STATS -->
         <div class="row g-3 mb-4">
+
+            <!-- Ученики -->
             <div class="col-lg-3 col-sm-6 fade-up">
                 <div class="stat-card">
-                    <div class="stat-icon brown"><i class="bi bi-people-fill"></i></div>
+                    <div class="stat-icon brown">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
                     <div class="stat-info">
-                        <div class="value">1,248</div>
+                        <div class="value">1248</div>
                         <div class="label">Ученики</div>
                     </div>
                 </div>
             </div>
+
+            <!-- Учителя -->
             <div class="col-lg-3 col-sm-6 fade-up">
-                <div class="stat-card">
-                    <div class="stat-icon gray"><i class="bi bi-person-workspace"></i></div>
-                    <div class="stat-info">
-                        <div class="value">86</div>
-                        <div class="label">Учителя</div>
+                <a href="{{ route('teachers.index') }}" style="text-decoration: none; color: inherit;">
+                    <div class="stat-card">
+                        <div class="stat-icon gray">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="value">{{ \App\Models\Teacher::count() }}</div>
+                            <div class="label">Учителя</div>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
+
+            <!-- Предметы -->
             <div class="col-lg-3 col-sm-6 fade-up">
                 <div class="stat-card">
-                    <div class="stat-icon pale"><i class="bi bi-book-fill"></i></div>
+                    <div class="stat-icon pale">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
                     <div class="stat-info">
                         <div class="value">42</div>
                         <div class="label">Предметы</div>
                     </div>
                 </div>
             </div>
+
+            <!-- Успеваемость -->
             <div class="col-lg-3 col-sm-6 fade-up">
                 <div class="stat-card">
-                    <div class="stat-icon dark"><i class="bi bi-trophy-fill"></i></div>
+                    <div class="stat-icon dark">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
                     <div class="stat-info">
                         <div class="value">94%</div>
                         <div class="label">Успеваемость</div>
                     </div>
                 </div>
             </div>
+
         </div>
+    </div>
 
         <!-- CRUD TABLE -->
 
@@ -422,26 +574,13 @@
 {{--                </nav>--}}
 {{--            </div>--}}
 {{--        </div>--}}
-
-        <!-- CRUD PLACEHOLDER для других разделов -->
-        <div class="row g-4 mt-1">
-            <div class="col-md-6 fade-up">
-                <div class="crud-placeholder">
-                    <i class="bi bi-person-workspace"></i>
-                    <h5>Учителя — CRUD</h5>
-                    <p>Вставь сюда свою таблицу учителей</p>
-                </div>
-            </div>
-            <div class="col-md-6 fade-up">
-                <div class="crud-placeholder">
-                    <i class="bi bi-book"></i>
-                    <h5>Предметы — CRUD</h5>
-                    <p>Вставь сюда свою таблицу предметов</p>
-                </div>
-            </div>
-        </div>
+        <!-- CONTENT -->
+    <div class="content">
+        @yield('content')
     </div>
+
 </div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -471,11 +610,13 @@
 
     document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault();
+
             document.querySelectorAll('.sidebar-nav .nav-link').forEach(l => l.classList.remove('active'));
             this.classList.add('active');
         });
     });
+
+
 </script>
 </body>
 </html>

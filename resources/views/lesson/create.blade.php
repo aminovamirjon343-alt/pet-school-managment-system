@@ -1,3 +1,8 @@
+@extends('layouts.app')
+
+@section('content')
+    <h1>Students</h1>
+@endsection
 <form action="{{route('lessons.store')}}" method="post">
     @csrf
 
