@@ -1,40 +1,102 @@
-<form action="{{route('grads.update', $grad->id)}}" method="post">
-    @csrf
-    @method('PUT')
+@extends('admin.layouts.app')
 
-    <label>Student</label>
-    <select name="student_id" required>
-        <option value="">-- Выберите  --</option>
-        @foreach($students as $student)
-            <option value="{{ $student->id}}">{{ $student->last_name }}</option>
-        @endforeach
-    </select><br>
+@section('content')
+    <div class="container mt-4">
 
-    <label>Subject</label>
-    <select name="subject_id" required>
-        <option value="">-- Выберите  --</option>
-        @foreach($subjects as $subject)
-            <option value="{{ $subject->id }}">{{ $subject->name }}</option>
-        @endforeach
-    </select><br>
+        <h2 class="mb-4">✏️ Редактировать оценку</h2>
 
-    <label>Учитель</label>
-    <select name="teacher_id" required>
-        <option value="">-- Выберите учителя --</option>
-        @foreach($teachers as $teacher)
-            <option value="{{ $teacher->id }}">{{ $teacher->first_name }} {{ $teacher->last_name }}</option>
-        @endforeach
-    </select><br>
+        <div class="card shadow">
+            <div class="card-body">
 
-    <label>Grade</label>
-    <input type="text" name="grade"><br>
+                <form action="{{ route('grads.update', $grad->id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-    <label>Date</label>
-    <input type="date" name="date"><br>
+                    <div class="row">
 
-    <label>Comment</label>
-    <input type="text" name="comment"><br>
+                        <!-- STUDENT -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Ученик</label>
+                            <select name="student_id" class="form-select" required>
+                                @foreach($students as $student)
+                                    <option value="{{ $student->id }}"
+                                        {{ $grad->student_id == $student->id ? 'selected' : '' }}>
+                                        {{ $student->last_name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-    <button type="submit">Save</button>
+                        <!-- SUBJECT -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Предмет</label>
+                            <select name="subject_id" class="form-select" required>
+                                @foreach($subjects as $subject)
+                                    <option value="{{ $subject->id }}"
+                                        {{ $grad->subject_id == $subject->id ? 'selected' : '' }}>
+                                        {{ $subject->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-</form>
+                        <!-- TEACHER -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Учитель</label>
+                            <select name="teacher_id" class="form-select" required>
+                                @foreach($teachers as $teacher)
+                                    <option value="{{ $teacher->id }}"
+                                        {{ $grad->teacher_id == $teacher->id ? 'selected' : '' }}>
+                                        {{ $teacher->first_name }} {{ $teacher->last_name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- GRADE -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Оценка</label>
+                            <input type="text"
+                                   name="grade"
+                                   value="{{ $grad->grade }}"
+                                   class="form-control">
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Дата</label>
+                            <input type="date"
+                                   name="date"
+                                   value="{{ $grad->date }}"
+                                   class="form-control">
+                        </div>
+
+                        <!-- COMMENT -->
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Комментарий</label>
+                            <input type="text"
+                                   name="comment"
+                                   value="{{ $grad->comment }}"
+                                   class="form-control">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3">
+                        <button class="btn btn-warning">
+                            💾 Обновить
+                        </button>
+
+                        <a href="{{ route('grads.index') }}" class="btn btn-secondary">
+                            ⬅ Назад
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+@endsection

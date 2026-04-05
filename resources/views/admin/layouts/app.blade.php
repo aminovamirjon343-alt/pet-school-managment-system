@@ -378,13 +378,18 @@
     </div>
     <nav class="sidebar-nav">
         <div class="nav-label">Меню</div>
-        <a href="#" class="nav-link active"><i   class="bi bi-grid-1x2-fill"></i><span>Дашборд</span></a>
+        <a href="/" class="nav-link active"><i   class="bi bi-grid-1x2-fill"></i><span>Дашборд</span></a>
         <a href="/students" class="nav-link"><i class="bi bi-people-fill"></i><span>Ученики</span></a>
-       <a href="/teachers" class="nav-link"><i class="bi bi-person-workspace"></i><span>Учителя</span></a>
-        <a href="#" class="nav-link"><i class="bi bi-book-fill"></i><span>Предметы</span></a>
-        <a href="#" class="nav-link"><i class="bi bi-calendar-event-fill"></i><span>Расписание</span></a>
+        <a href="/teachers" class="nav-link"><i class="bi bi-person-workspace"></i><span>Учителя</span></a>
+        <a href="/classes" class="nav-link"><i class="bi bi-calendar-event-fill"></i><span>Классы</span></a>
+        <a href="/subjects" class="nav-link"><i class="bi bi-book-fill"></i><span>Предметы</span></a>
+        <a href="/schedules" class="nav-link"><i class="bi bi-calendar-event-fill"></i><span>Расписание</span></a>
         <div class="nav-label">Система</div>
-        <a href="#" class="nav-link"><i class="bi bi-graph-up-arrow"></i><span>Оценки</span></a>
+        <a href="/grads" class="nav-link"><i class="bi bi-graph-up-arrow"></i><span>Оценки</span></a>
+        <a href="{{ route('news.index') }}" class="nav-link">
+            <i class="bi bi-newspaper"></i>
+            <span>Новости</span>
+        </a>
         <a href="#" class="nav-link"><i class="bi bi-chat-dots-fill"></i><span>Сообщения</span></a>
         <a href="#" class="nav-link"><i class="bi bi-gear-fill"></i><span>Настройки</span></a>
     </nav>

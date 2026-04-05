@@ -1,38 +1,107 @@
-<a href="{{ route('classes.create') }}">+Добавить</a>
+@extends('admin.layouts.app')
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>Школа</th>
-        <th>Название</th>
-        <th>Учитель</th>
-        <th>Год</th>
-        <th>Действия</th>
-        <th>create_at</th>
-        <th>update_at</th>
-    </tr>
-    @foreach($classes as $index => $class)
-        <tr>
-            <td>{{ $index + 1 }}</td>
-            <td>{{ $class->school->name ?? '-' }}</td>
-            <td>{{ $class->name }}</td>
-            <td>
-                {{ $class->teacher ? $class->teacher->first_name . ' ' . $class->teacher->last_name : '-' }}
-            </td>
-            <td>{{ $class->year }}</td>
-            <td>
+@section('content')
 
-                <a href="{{ route('classes.edit', $class->id) }}">Редактировать</a>
-                <a href="{{route('classes.show' ,$class)}}">Показать</a>
+    <div class="container py-4">
 
-                <form action="{{ route('classes.destroy', $class->id) }}" method="post" style="display:inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Удалить</button>
-                </form>
-            </td>
-            <td>{{ $class->created_at ? $class->created_at->format('d.m.Y H:i') : '' }}</td>
-            <td>{{ $class->updated_at ? $class->updated_at->format('d.m.Y H:i') : '' }}</td>
-        </tr>
-    @endforeach
-</table>
+        <div class="card shadow-sm border-0 rounded-4">
+
+            {{-- Header --}}
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-semibold">🏫 Классы</h5>
+
+                <a href="{{ route('classes.create') }}" class="btn btn-brown btn-sm">
+                    + Добавить
+                </a>
+            </div>
+
+            {{-- Table --}}
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Школа</th>
+                            <th>Класс</th>
+                            <th>Учитель</th>
+                            <th>Год</th>
+                            <th class="text-end">Действия</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        @forelse($classes as $index => $class)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+
+                                <td>
+                                    {{ $class->school->name ?? '-' }}
+                                </td>
+
+                                <td class="fw-semibold">
+                                    {{ $class->name }}
+                                </td>
+
+                                <td>
+                                    {{ $class->teacher->first_name ?? '' }}
+                                    {{ $class->teacher->last_name ?? '' }}
+                                </td>
+
+                                <td>
+                                    {{ $class->year }}
+                                </td>
+
+                                <td class="text-end">
+
+                                    {{-- SHOW --}}
+                                    <a href="{{ route('classes.show', $class->id) }}"
+                                       class="btn btn-sm btn-outline-primary me-1"
+                                       title="Просмотр">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    {{-- EDIT --}}
+                                    <a href="{{ route('classes.edit', $class->id) }}"
+                                       class="btn btn-sm btn-outline-warning me-1"
+                                       title="Редактировать">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    {{-- DELETE --}}
+                                    <form action="{{ route('classes.destroy', $class->id) }}"
+                                          method="POST"
+                                          class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Удалить класс?')"
+                                                title="Удалить">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    Нет данных
+                                </td>
+                            </tr>
+                        @endforelse
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection
